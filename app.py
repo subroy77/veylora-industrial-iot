@@ -11,6 +11,10 @@ from dairyguard.engine import (ASSETS, SCENARIOS, acknowledge, advance, clear_ev
 
 st.set_page_config(page_title="VEYLORA | Operational Intelligence", page_icon="◈", layout="wide", initial_sidebar_state="expanded")
 init_db()
+# Seed the demonstration batches on a fresh deployment/database so the
+# preset Command Centre -> Batch Genealogy walkthrough works immediately.
+if int(query_df("SELECT COUNT(*) AS n FROM batches").iloc[0]["n"]) == 0:
+    reset_demo()
 
 st.markdown("""
 <style>

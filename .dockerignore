@@ -1,0 +1,14 @@
+.git
+.github
+__pycache__
+*.py[cod]
+.venv
+venv
+.env
+.streamlit/secrets.toml
+data/*.db
+data/*.sqlite
+tests
+run_mac.command
+README.md
+LICENSE

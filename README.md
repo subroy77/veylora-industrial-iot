@@ -44,6 +44,17 @@ python tests/smoke_test.py
 
 This repository is structured for Streamlit Community Cloud. Set the main file to `app.py` and use `requirements.txt` for dependencies.
 
+## Free demo hosting (Streamlit Community Cloud)
+
+For a free public demo that can sleep when inactive, use **Streamlit Community Cloud** instead of Cloudflare Containers. It is not guaranteed to stay awake continuously, but it requires no paid server and is the simplest fit for this prototype.
+
+1. Sign in at https://share.streamlit.io/ with GitHub.
+2. Choose **Create app** and select repository `subroy77/veylora-industrial-iot`, branch `main`, file `app.py`.
+3. Click **Deploy** and wait for the build.
+4. Share the generated `*.streamlit.app` URL.
+
+No Docker, Wrangler, Cloudflare Container or paid hosting is needed for this route. The app uses demo/synthetic data; its local SQLite state may reset or be isolated across restarts. Free hosting may sleep when idle, have resource limits, and is not intended for nonstop availability.
+
 ## Deploy on Cloudflare Workers + Containers
 
 VEYLORA is a Streamlit application, so it must run as a container rather than as a static Cloudflare Pages site. This repository includes a Dockerfile and a Worker/ Durable Object proxy that forwards HTTP and WebSocket traffic to Streamlit on port 8501.

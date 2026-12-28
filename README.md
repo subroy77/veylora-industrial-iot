@@ -44,6 +44,38 @@ python tests/smoke_test.py
 
 This repository is structured for Streamlit Community Cloud. Set the main file to `app.py` and use `requirements.txt` for dependencies.
 
+## Deploy on Cloudflare Workers + Containers
+
+VEYLORA is a Streamlit application, so it must run as a container rather than as a static Cloudflare Pages site. This repository includes a Dockerfile and a Worker/ Durable Object proxy that forwards HTTP and WebSocket traffic to Streamlit on port 8501.
+
+### Option A — Connect the repository with Cloudflare Workers Builds
+
+1. In the Cloudflare dashboard, open **Workers & Pages** and create a Worker from the Git repository.
+2. Connect `subroy77/veylora-industrial-iot` and select the `main` branch.
+3. Set the project root directory to `/` (repository root).
+4. Set the build command to `npm install`.
+5. Set the deploy command to `npx wrangler deploy`.
+6. Confirm the Worker is configured for the Workers Paid plan with Containers enabled, then deploy the production branch.
+7. Wait for the first container image build and provisioning to finish. Open the assigned `workers.dev` URL and test the Command Centre and Scenario Studio.
+
+### Option B — Deploy from a machine with Docker
+
+```bash
+npm install
+npx wrangler login
+npx wrangler deploy
+```
+
+Docker Desktop (or another Docker-compatible engine) must be running because Wrangler builds the Docker image from the included Dockerfile.
+
+### Demo hosting notes
+
+- Cloudflare Containers are a Workers Paid feature. Container compute, memory and disk usage are metered; review current Cloudflare pricing before sharing the demo widely.
+- The demo uses one shared container instance so Streamlit WebSocket sessions route consistently. Visitors share the synthetic demo database and can affect the displayed simulation state for other visitors.
+- The SQLite database is stored inside the container filesystem. Treat it as disposable demo state; it is not a durable database and can reset when the container is replaced or recreated.
+- All factory data and telemetry remain synthetic. No physical factory, Dairy Day, PLC, SCADA, MES or ERP system is connected.
+- This public demo has no user authentication or role-based access control. Do not enter confidential, personal or customer data. For a restricted audience, protect the Worker with Cloudflare Access before sharing the URL.
+
 ## Project structure
 
 ```text

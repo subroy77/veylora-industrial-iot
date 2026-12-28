@@ -70,6 +70,6 @@ export class VeyloraContainer extends DurableObject {
 
 export default {
   fetch(request, env) {
-    return env.VEYlORA_CONTAINER.getByName("public-demo").fetch(request);
+    return env.VEYLORA_CONTAINER.getByName("public-demo").fetch(request);
   },
 };

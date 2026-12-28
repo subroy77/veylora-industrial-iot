@@ -20,7 +20,7 @@
   "durable_objects": {
     "bindings": [
       {
-        "name": "VEYlORA_CONTAINER",
+        "name": "VEYLORA_CONTAINER",
         "class_name": "VeyloraContainer"
       }
     ]
